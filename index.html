@@ -1,2 +1,561 @@
-# Melete-O-Fen-meno-
-Esse é o site oficial do Melete O Fenômeno conheça já
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10091b">
+
+<title>Melete O Fenômeno | Oficial</title>
+
+<style>
+:root {
+  --bg: #10091b;
+  --surface: #1b1129;
+  --purple: #873bd1;
+  --light: #bd82ff;
+  --white: #fff;
+  --muted: #aaa0b5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16,9,27,.96);
+  border-bottom: 1px solid #39204f;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--light);
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--light);
+}
+
+.hero {
+  min-height: 390px;
+  padding: 45px 7%;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  background:
+    linear-gradient(90deg, #10091b 5%, rgba(16,9,27,.72)),
+    url("https://i.ibb.co/bRzLLXdD/1797425308271.png")
+    center/cover no-repeat;
+}
+
+.poster {
+  width: 220px;
+  max-width: 38%;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px #0009;
+}
+
+.hero-content {
+  max-width: 550px;
+}
+
+.hero h1 {
+  font-size: clamp(27px, 4vw, 43px);
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #d4c8df;
+  line-height: 1.6;
+}
+
+.primary-button {
+  background: var(--purple);
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary-button:hover {
+  background: #a653f2;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.section-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.player-section {
+  background: var(--surface);
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 45px;
+}
+
+.video-frame {
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+video {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.player-info {
+  padding-top: 12px;
+}
+
+.player-info h3 {
+  margin-bottom: 5px;
+}
+
+.player-info p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search-area {
+  margin-bottom: 25px;
+}
+
+.search-area input {
+  width: 100%;
+  max-width: 450px;
+  padding: 13px;
+  background: var(--surface);
+  border: 1px solid #54336e;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+}
+
+.search-area input:focus {
+  border-color: var(--light);
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.episode-card {
+  background: var(--surface);
+  border-radius: 11px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: .2s;
+}
+
+.episode-card:hover {
+  border-color: var(--light);
+  transform: translateY(-3px);
+}
+
+.episode-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #241532;
+}
+
+.episode-details {
+  padding: 14px;
+}
+
+.episode-details h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.episode-details p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.play-label {
+  color: var(--light);
+  font-size: 13px;
+  margin-top: 12px;
+  display: block;
+}
+
+.empty {
+  color: var(--muted);
+  display: none;
+  padding: 20px 0;
+}
+
+footer {
+  text-align: center;
+  border-top: 1px solid #39204f;
+  padding: 30px 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width: 750px) {
+  header {
+    flex-direction: column;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 20px;
+  }
+
+  .poster {
+    max-width: 75%;
+    width: 200px;
+  }
+
+  .episode-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .episode-details {
+    padding: 10px;
+  }
+
+  .episode-details h3 {
+    font-size: 14px;
+  }
+}
+
+@media(max-width: 420px) {
+  .episode-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MELETE O FENÔMENO</div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#player">Assistir</a>
+    <a href="#episodios">Episódios</a>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+
+  <img
+    class="poster"
+    src="https://i.ibb.co/bRzLLXdD/1797425308271.png"
+    alt="Pôster oficial de Melete O Fenômeno"
+  >
+
+  <div class="hero-content">
+    <h1>Melete O Fenômeno</h1>
+
+    <p>
+      Entre no universo de Melete O Fenômeno!
+      Uma série de Minecraft com histórias,
+      construções, personagens, animações e humor.
+    </p>
+
+    <button class="primary-button"
+      onclick="document.getElementById('episodios').scrollIntoView({behavior:'smooth'})">
+      ▶ Ver episódios
+    </button>
+  </div>
+
+</section>
+
+<main>
+
+  <section class="player-section" id="player">
+
+    <h2 class="section-title">Player de vídeo</h2>
+
+    <div class="video-frame">
+      <video
+        id="mainVideo"
+        controls
+        preload="metadata"
+        playsinline
+        poster="https://i.ibb.co/Z1WKKxT7/1797425308271.png"
+      >
+        Seu navegador não suporta a reprodução de vídeos.
+      </video>
+    </div>
+
+    <div class="player-info">
+      <h3 id="videoTitle">Selecione um episódio</h3>
+      <p id="videoDescription">
+        Escolha um episódio para começar a assistir.
+      </p>
+    </div>
+
+  </section>
+
+  <section id="episodios">
+
+    <h2 class="section-title">Todos os episódios</h2>
+
+    <div class="search-area">
+      <input
+        type="search"
+        id="search"
+        placeholder="Pesquisar episódios..."
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="episode-grid" id="episodeGrid"></div>
+
+    <p class="empty" id="empty">
+      Nenhum episódio encontrado.
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>MELETE O FENÔMENO</p>
+  <p>Um universo de histórias, Minecraft e humor.</p>
+</footer>
+
+<script>
+
+// CATÁLOGO DE EPISÓDIOS
+// Adicione o endereço MP4 de cada vídeo.
+
+const thumbnail =
+"https://i.ibb.co/Z1WKKxT7/1797425308271.png";
+
+const episodes = [
+  {
+    number: 1,
+    title: "Eu Estou de Volta!!",
+    video: "videos/episodio-01.mp4"
+  },
+  {
+    number: 6,
+    title: "Episódio de futebol - Addon Copa do Mundo",
+    video: "videos/episodio-06.mp4"
+  },
+  {
+    number: 7,
+    title: "Como Fazer o Bob Esponja!!",
+    video: "videos/episodio-07.mp4"
+  },
+  {
+    number: 8,
+    title: "O Addon do Ben 10!!",
+    video: "videos/episodio-08.mp4"
+  },
+  {
+    number: 9,
+    title: "O Addon do Sonic!!",
+    video: "videos/episodio-09.mp4"
+  },
+  {
+    number: 10,
+    title: "O Addon do FNaF Tá Na Pegada!!",
+    video: "videos/episodio-10.mp4"
+  },
+  {
+    number: 11,
+    title: "Episódio do Homem-Aranha",
+    video: "videos/episodio-11.mp4"
+  },
+  {
+    number: 13,
+    title: "Como Fazer Um Círculo Vermelho!!",
+    video: "videos/episodio-13.mp4"
+  },
+  {
+    number: 14,
+    title: "Despedida do Jorginho - Black Clover",
+    video: "videos/episodio-14.mp4"
+  },
+  {
+    number: 15,
+    title: "Como Fazer Um Cubo Mágico!!",
+    video: "videos/episodio-15.mp4"
+  },
+  {
+    number: 16,
+    title: "Como Fazer Um Martelo!!",
+    video: "videos/episodio-16.mp4"
+  },
+  {
+    number: 17,
+    title: "Como Fazer o Among Us!!",
+    video: "videos/episodio-17.mp4"
+  },
+  {
+    number: 19,
+    title: "Como Fazer Um Trampolim!!",
+    video: "videos/episodio-19.mp4"
+  },
+  {
+    number: 21,
+    title: "Como Fazer Um McDonald's!!",
+    video: "videos/episodio-21.mp4"
+  }
+];
+
+const grid = document.getElementById("episodeGrid");
+const search = document.getElementById("search");
+const video = document.getElementById("mainVideo");
+
+function renderEpisodes(list) {
+
+  grid.innerHTML = "";
+
+  document.getElementById("empty").style.display =
+    list.length ? "none" : "block";
+
+  list.forEach(episode => {
+
+    const card = document.createElement("article");
+    card.className = "episode-card";
+
+    const img = document.createElement("img");
+    img.src = episode.thumbnail || thumbnail;
+    img.alt = "Miniatura do episódio " + episode.number;
+    img.loading = "lazy";
+
+    const details = document.createElement("div");
+    details.className = "episode-details";
+
+    const heading = document.createElement("h3");
+    heading.textContent =
+      "E" + String(episode.number).padStart(2, "0") +
+      " - " + episode.title;
+
+    const description = document.createElement("p");
+    description.textContent = "Melete O Fenômeno";
+
+    const playLabel = document.createElement("span");
+    playLabel.className = "play-label";
+    playLabel.textContent = "▶ Assistir episódio";
+
+    details.append(heading, description, playLabel);
+    card.append(img, details);
+
+    card.addEventListener("click", () => {
+      playEpisode(episode);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function playEpisode(episode) {
+
+  video.pause();
+
+  video.src = episode.video;
+  video.poster = episode.thumbnail || thumbnail;
+
+  document.getElementById("videoTitle").textContent =
+    "E" + String(episode.number).padStart(2, "0") +
+    " - " + episode.title;
+
+  document.getElementById("videoDescription").textContent =
+    "Melete O Fenômeno • Episódio " + episode.number;
+
+  document.getElementById("player").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  video.load();
+
+  video.play().catch(() => {
+    // O visitante pode apertar Play manualmente.
+  });
+}
+
+search.addEventListener("input", () => {
+
+  const term = search.value.toLowerCase();
+
+  const filtered = episodes.filter(episode =>
+    episode.title.toLowerCase().includes(term) ||
+    String(episode.number).includes(term)
+  );
+
+  renderEpisodes(filtered);
+});
+
+renderEpisodes(episodes);
+
+</script>
+
+</body>
+</html>
+
+melete-o-fenomeno/
+│
+├── index.html
+│
+└── videos/
+    ├── episodio-01.mp4
+    ├── episodio-06.mp4
+    ├── episodio-07.mp4
+    ├── episodio-08.mp4
+    ├── episodio-09.mp4
+    ├── episodio-10.mp4
+    ├── episodio-11.mp4
+    ├── episodio-13.mp4
+    ├── episodio-14.mp4
+    ├── episodio-15.mp4
+    ├── episodio-16.mp4
+    ├── episodio-17.mp4
+    ├── episodio-19.mp4
+    └── episodio-21.mp4
